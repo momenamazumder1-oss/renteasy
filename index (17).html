@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Easy Rent — #1 Rent Tracker App for Landlords in Silchar</title>
+<meta name="description" content="Easy Rent is the smartest rent tracking app for landlords in Silchar and Assam. Track tenants, send WhatsApp reminders, generate PDF receipts. Only ₹49!"/>
+<meta name="google-site-verification" content="Ezqoy_A2OQULzrWzd-jk1_cxo4gHME34L9y-zgoz1mU"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#1a1a1a;}
+
+/* ===== LANDING PAGE STYLES ===== */
+#landing{display:block;}
+#app-section{display:none;max-width:480px;margin:0 auto;padding:16px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-bottom:1px solid #f0f0f0;padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-size:18px;font-weight:800;color:#1a1a1a;letter-spacing:0.5px;}
+.nav-logo span{color:#D50000;}
+.nav-right{display:flex;gap:8px;align-items:center;}
+.nav-link{color:#666;font-size:13px;text-decoration:none;padding:6px 10px;}
+.nav-cta{background:#D50000;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;}
+
+/* HERO */
+.hero{padding:90px 20px 50px;background:linear-gradient(160deg,#fff5f5 0%,#fff 70%);}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:#fff0f0;border:1px solid #ffd0d0;color:#D50000;font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;margin-bottom:20px;}
+.hero h1{font-size:36px;font-weight:800;line-height:1.15;margin-bottom:14px;letter-spacing:-0.5px;}
+.hero h1 em{color:#D50000;font-style:normal;}
+.hero-sub{font-size:15px;color:#555;line-height:1.7;margin-bottom:28px;}
+.hero-actions{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.btn-hero{background:#D50000;color:#fff;border:none;border-radius:12px;padding:16px 24px;font-size:16px;font-weight:700;cursor:pointer;text-align:center;display:block;box-shadow:0 6px 24px rgba(213,0,0,0.25);}
+.btn-wa{background:#fff;color:#1a1a1a;border:1.5px solid #e0e0e0;border-radius:12px;padding:14px 24px;font-size:14px;font-weight:600;cursor:pointer;text-align:center;display:block;text-decoration:none;}
+.hero-trust{display:flex;align-items:center;gap:8px;font-size:12px;color:#aaa;justify-content:center;margin-top:8px;}
+.trust-dot{width:6px;height:6px;background:#aaa;border-radius:50%;}
+
+/* APP PREVIEW */
+.preview-wrap{margin-top:36px;position:relative;}
+.preview-label{text-align:center;font-size:11px;font-weight:700;color:#D50000;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+.phone-frame{background:#1a1a1a;border-radius:28px;padding:10px;max-width:280px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);}
+.phone-screen{background:#f5f5f5;border-radius:20px;overflow:hidden;}
+.phone-header{background:#D50000;padding:14px 14px 10px;display:flex;justify-content:space-between;align-items:center;}
+.ph-logo{font-size:13px;font-weight:800;color:#fff;}
+.ph-month{font-size:10px;color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.15);padding:3px 8px;border-radius:6px;}
+.phone-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 10px 6px;}
+.ps{background:#fff;border-radius:8px;padding:8px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.ps-n{font-size:12px;font-weight:800;}
+.ps-l{font-size:8px;color:#aaa;margin-top:1px;}
+.phone-tabs{display:flex;background:#fff;margin:0 10px;border-radius:8px;overflow:hidden;border:1px solid #f0f0f0;}
+.pt{flex:1;padding:6px 2px;font-size:9px;font-weight:600;text-align:center;color:#aaa;}
+.pt.active{background:#D50000;color:#fff;}
+.phone-card{background:#fff;border-radius:10px;margin:6px 10px;padding:10px;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+.pc-name{font-size:11px;font-weight:700;}
+.pc-room{font-size:9px;color:#aaa;}
+.pc-tag{font-size:8px;padding:2px 7px;border-radius:6px;font-weight:700;}
+.pc-paid{background:#e8f5e9;color:#2e7d32;}
+.pc-unpaid{background:#fde8e8;color:#c62828;}
+.pc-btns{display:flex;gap:4px;margin-top:6px;}
+.pcb{font-size:8px;padding:3px 7px;border-radius:5px;border:1px solid #eee;color:#666;}
+.pcb-wa{background:#e8f8ef;color:#25D366;border-color:#c8eedd;}
+.phone-bottom{padding:8px 10px 12px;}
+
+/* STATS BAR */
+.stats-bar{background:#D50000;padding:22px 20px;}
+.stats-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.stat-i{text-align:center;}
+.stat-n{font-size:22px;font-weight:800;color:#fff;}
+.stat-l{font-size:10px;color:rgba(255,255,255,0.65);margin-top:2px;}
+
+/* SECTION */
+.section{padding:56px 20px;}
+.eyebrow{font-size:11px;font-weight:700;color:#D50000;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.sec-title{font-size:26px;font-weight:800;color:#1a1a1a;line-height:1.2;margin-bottom:8px;}
+.sec-sub{font-size:14px;color:#888;line-height:1.6;margin-bottom:28px;}
+
+/* FEATURES */
+.feat-bg{background:#f9f9f9;}
+.feat-list{display:flex;flex-direction:column;gap:10px;}
+.feat-card{background:#fff;border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start;border:1px solid #f0f0f0;}
+.feat-icon{font-size:28px;flex-shrink:0;}
+.feat-title{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:4px;}
+.feat-desc{font-size:13px;color:#888;line-height:1.5;}
+
+/* PROMISES */
+.promise-bg{background:#fff;}
+.promise-list{display:flex;flex-direction:column;gap:10px;}
+.promise-card{background:linear-gradient(135deg,#fff5f5,#fff);border-radius:14px;padding:18px;border:1px solid #ffe0e0;display:flex;gap:14px;align-items:flex-start;}
+.promise-icon{font-size:28px;flex-shrink:0;}
+.promise-title{font-size:14px;font-weight:700;color:#D50000;margin-bottom:4px;}
+.promise-desc{font-size:13px;color:#666;line-height:1.5;}
+
+/* COMING SOON */
+.coming-bg{background:#f9f9f9;}
+.coming-list{display:flex;flex-direction:column;gap:10px;}
+.coming-card{background:#fff;border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;border:1px solid #f0f0f0;}
+.cc-left{display:flex;gap:12px;align-items:center;}
+.cc-icon{font-size:24px;}
+.cc-title{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:2px;}
+.cc-desc{font-size:12px;color:#aaa;line-height:1.4;}
+.cc-badge{background:#fff8e1;border:1px solid #ffe082;color:#f57f17;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
+
+/* HOW */
+.how-bg{background:#fff;}
+.step-list{display:flex;flex-direction:column;gap:10px;}
+.step-card{background:#f9f9f9;border-radius:14px;padding:18px;display:flex;gap:14px;align-items:flex-start;}
+.step-num{background:#D50000;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0;box-shadow:0 4px 12px rgba(213,0,0,0.3);}
+.step-title{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:4px;}
+.step-desc{font-size:13px;color:#888;line-height:1.5;}
+
+/* PRICING */
+.pricing-bg{background:#1a1a1a;}
+.pricing-bg .eyebrow{color:#ff6b6b;}
+.pricing-bg .sec-title{color:#fff;}
+.pricing-bg .sec-sub{color:#555;}
+.price-card{background:#fff;border-radius:20px;padding:28px 20px;position:relative;overflow:hidden;}
+.price-card::after{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#D50000,#ff4444);}
+.slots-badge{background:#fff3e0;border:1px solid #ffe082;color:#e65100;font-size:12px;font-weight:700;padding:8px 14px;border-radius:10px;text-align:center;margin-bottom:20px;}
+.price-label{font-size:11px;font-weight:700;color:#D50000;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;}
+.price-big{font-size:56px;font-weight:800;color:#1a1a1a;line-height:1;}
+.price-big sup{font-size:22px;vertical-align:top;margin-top:12px;display:inline-block;}
+.price-period{font-size:13px;color:#aaa;margin-top:6px;margin-bottom:20px;}
+.price-divider{border:none;border-top:1px solid #f0f0f0;margin:20px 0;}
+.prow{display:flex;align-items:center;gap:10px;padding:7px 0;}
+.prow-check{color:#D50000;font-weight:700;font-size:14px;}
+.prow-text{font-size:13px;color:#444;}
+.price-btn{background:#D50000;color:#fff;border:none;border-radius:12px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:block;text-align:center;margin-top:24px;box-shadow:0 4px 20px rgba(213,0,0,0.3);}
+.price-note{font-size:12px;color:#aaa;text-align:center;margin-top:10px;}
+.guarantee{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px;display:flex;gap:12px;align-items:flex-start;margin-top:20px;}
+.g-icon{font-size:22px;flex-shrink:0;}
+.g-title{font-size:14px;font-weight:700;color:#15803d;margin-bottom:4px;}
+.g-text{font-size:12px;color:#666;line-height:1.5;}
+
+/* REVIEWS */
+.review-bg{background:#f9f9f9;}
+.review-list{display:flex;flex-direction:column;gap:10px;}
+.review{background:#fff;border-radius:14px;padding:18px;border:1px solid #f0f0f0;}
+.stars{color:#D50000;font-size:13px;margin-bottom:8px;}
+.review-text{font-size:13px;color:#444;line-height:1.6;margin-bottom:12px;}
+.review-bottom{display:flex;align-items:center;gap:10px;}
+.review-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0;}
+.review-name{font-size:13px;font-weight:700;color:#1a1a1a;}
+.review-loc{font-size:11px;color:#aaa;}
+.verified{font-size:10px;color:#2e7d32;background:#e8f5e9;padding:2px 8px;border-radius:10px;font-weight:600;margin-top:2px;display:inline-block;}
+
+/* CTA */
+.cta-bg{background:linear-gradient(135deg,#D50000 0%,#900000 100%);padding:56px 20px;text-align:center;}
+.cta-bg h2{font-size:28px;font-weight:800;color:#fff;margin-bottom:10px;line-height:1.2;}
+.cta-bg p{font-size:14px;color:rgba(255,255,255,0.75);margin-bottom:28px;line-height:1.6;}
+.cta-wa{background:#fff;color:#D50000;border:none;border-radius:12px;padding:15px 24px;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;display:block;margin-bottom:10px;}
+.cta-app{background:rgba(255,255,255,0.15);color:#fff;border:1.5px solid rgba(255,255,255,0.3);border-radius:12px;padding:15px 24px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:block;}
+
+/* FOOTER */
+footer{background:#111;padding:32px 20px;text-align:center;}
+.footer-logo{font-size:17px;font-weight:800;color:#fff;margin-bottom:8px;}
+.footer-logo span{color:#D50000;}
+.footer-text{font-size:12px;color:#444;line-height:2;}
+.footer-text a{color:#666;text-decoration:none;}
+
+/* ===== APP STYLES ===== */
+.card{background:#fff;border-radius:12px;border:1px solid #e5e5e5;padding:16px;margin-bottom:12px;}
+.inp{width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 12px;font-size:14px;background:#fff;color:#1a1a1a;margin-bottom:10px;-webkit-appearance:none;}
+.inp:focus{outline:none;border-color:#D50000;}
+.btn-red{width:100%;padding:12px;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;background:#D50000;color:#fff;margin-bottom:8px;}
+.btn-outline-app{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;background:#fff;color:#1a1a1a;margin-bottom:8px;}
+.btn-sm{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid #ddd;background:#fff;color:#444;-webkit-appearance:none;}
+.btn-green{background:#25D366;color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;}
+.btn-paid-style{background:#e8f5e9!important;color:#2e7d32!important;border-color:#a5d6a7!important;}
+.btn-unpaid-style{background:#fde8e8!important;color:#c62828!important;border-color:#ef9a9a!important;}
+.btn-partial-style{background:#fff3e0!important;color:#e65100!important;border-color:#ffcc80!important;}
+.btn-receipt-style{background:#fff3e0;color:#e65100;border-color:#ffcc80;}
+.tabs{display:flex;background:#fff;border-radius:10px;border:1px solid #e5e5e5;margin-bottom:12px;overflow:hidden;}
+.tab{flex:1;padding:10px 4px;font-size:12px;font-weight:500;text-align:center;cursor:pointer;color:#888;border:none;background:none;}
+.tab.active{background:#D50000;color:#fff;}
+.tag{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:600;white-space:nowrap;}
+.tag-paid{background:#e8f5e9;color:#2e7d32;}
+.tag-unpaid{background:#fde8e8;color:#c62828;}
+.tag-partial{background:#fff3e0;color:#e65100;}
+.metric{background:#fff;border-radius:10px;padding:12px;border:1px solid #e5e5e5;}
+.err{color:#c62828;font-size:12px;margin-bottom:8px;padding:8px;background:#fde8e8;border-radius:6px;display:none;}
+.suc{color:#2e7d32;font-size:12px;margin-bottom:8px;padding:8px;background:#e8f5e9;border-radius:6px;display:none;}
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;overflow-y:auto;}
+.modal-box{max-width:420px;margin:40px auto;padding:16px;}
+.signout-btn{font-size:12px;color:#888;background:none;border:none;cursor:pointer;text-decoration:underline;}
+.app-footer{text-align:center;font-size:11px;color:#ccc;padding:16px 0 8px;}
+.req-card{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.btn-approve{background:#e8f5e9;color:#2e7d32;border:1px solid #a5d6a7;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;}
+.btn-reject{background:#fde8e8;color:#c62828;border:1px solid #ef9a9a;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;}
+.month-row{padding:12px 0;border-bottom:1px solid #f0f0f0;}
+.month-row:last-child{border-bottom:none;}
+.btn-row-app{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+</style>
+</head>
+<body>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="landing">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🏠 Easy<span>Rent</span></div>
+  <div class="nav-right">
+    <a href="#features" class="nav-link">Features</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <button class="nav-cta" onclick="showApp()">Sign In</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🔥 Early bird — Only 10 spots at ₹49 for 6 months!</div>
+  <h1>Stop chasing rent.<br/><em>Start collecting it.</em></h1>
+  <p class="hero-sub">The simplest rent tracking app for landlords in Silchar. Track payments, send WhatsApp reminders, generate receipts — all in one tap.</p>
+  <div class="hero-actions">
+    <button class="btn-hero" onclick="showApp()">Get Started Free — ₹49 →</button>
+    <a href="https://wa.me/918638847159?text=Hi%20Sadique!%20I%20want%20Easy%20Rent%20for%20%E2%82%B949." class="btn-wa">📲 WhatsApp us to get access</a>
+  </div>
+  <div class="hero-trust">
+    <span>✓ 4 month refund guarantee</span>
+    <div class="trust-dot"></div>
+    <span>✓ No hidden charges</span>
+    <div class="trust-dot"></div>
+    <span>✓ Cancel anytime</span>
+  </div>
+
+  <!-- Phone Preview -->
+  <div class="preview-wrap">
+    <div class="preview-label">See how it looks inside 👇</div>
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-header">
+          <div class="ph-logo">🏠 EASY RENT</div>
+          <div class="ph-month">July 2026</div>
+        </div>
+        <div class="phone-stats">
+          <div class="ps"><div class="ps-n">₹24K</div><div class="ps-l">Expected</div></div>
+          <div class="ps"><div class="ps-n" style="color:#2e7d32;">₹16K</div><div class="ps-l">Collected</div></div>
+          <div class="ps"><div class="ps-n" style="color:#D50000;">₹8K</div><div class="ps-l">Pending</div></div>
+        </div>
+        <div class="phone-tabs">
+          <div class="pt active">Tenants</div>
+          <div class="pt">Add</div>
+          <div class="pt">Settings</div>
+        </div>
+        <div class="phone-card">
+          <div class="pc-top">
+            <div><div class="pc-name">Ramesh Kumar</div><div class="pc-room">Room 101 · ₹4,000/mo</div></div>
+            <span class="pc-tag pc-paid">✓ Paid</span>
+          </div>
+          <div class="pc-btns">
+            <span class="pcb">✓ Paid</span>
+            <span class="pcb">~ Partial</span>
+            <span class="pcb">History</span>
+            <span class="pcb pcb-wa">🧾 Receipt</span>
+          </div>
+        </div>
+        <div class="phone-card">
+          <div class="pc-top">
+            <div><div class="pc-name">Suresh Das</div><div class="pc-room">Room 102 · ₹4,000/mo</div></div>
+            <span class="pc-tag pc-unpaid">✗ Unpaid</span>
+          </div>
+          <div class="pc-btns">
+            <span class="pcb">✓ Paid</span>
+            <span class="pcb">~ Partial</span>
+            <span class="pcb">History</span>
+            <span class="pcb pcb-wa">📲 WhatsApp</span>
+          </div>
+        </div>
+        <div class="phone-bottom"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-i"><div class="stat-n">1 tap</div><div class="stat-l">Mark rent paid</div></div>
+    <div class="stat-i"><div class="stat-n">₹0</div><div class="stat-l">Hidden charges</div></div>
+    <div class="stat-i"><div class="stat-n">24/7</div><div class="stat-l">Always online</div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="section feat-bg" id="features">
+  <div class="eyebrow">What you get</div>
+  <div class="sec-title">Everything a landlord needs.</div>
+  <div class="sec-sub">No fluff. Just features that actually save you time and money.</div>
+  <div class="feat-list">
+    <div class="feat-card"><div class="feat-icon">👥</div><div><div class="feat-title">Tenant management</div><div class="feat-desc">Add all tenants with name, room, rent and phone. See everything in one place — no notebook needed.</div></div></div>
+    <div class="feat-card"><div class="feat-icon">✅</div><div><div class="feat-title">Payment tracking</div><div class="feat-desc">Mark each tenant as Paid, Unpaid or Partial every month. Instantly see who owes what.</div></div></div>
+    <div class="feat-card"><div class="feat-icon">📲</div><div><div class="feat-title">WhatsApp reminders</div><div class="feat-desc">Send professional payment reminders in one tap. No more awkward calls or forgotten follow-ups.</div></div></div>
+    <div class="feat-card"><div class="feat-icon">🧾</div><div><div class="feat-title">PDF receipts</div><div class="feat-desc">Generate and send professional rent receipts instantly. Download as PDF or send on WhatsApp.</div></div></div>
+    <div class="feat-card"><div class="feat-icon">📅</div><div><div class="feat-title">Full payment history</div><div class="feat-desc">View every month — January to December. Edit any past month anytime. No disputes.</div></div></div>
+    <div class="feat-card"><div class="feat-icon">📱</div><div><div class="feat-title">No download needed</div><div class="feat-desc">Just open the link in Chrome. Works on any Android or iPhone. Zero installation.</div></div></div>
+  </div>
+</div>
+
+<!-- PROMISES -->
+<div class="section promise-bg">
+  <div class="eyebrow">Our promises</div>
+  <div class="sec-title">We are different. Here's why.</div>
+  <div class="sec-sub">We don't just give you an app — we give you peace of mind.</div>
+  <div class="promise-list">
+    <div class="promise-card"><div class="promise-icon">🚀</div><div><div class="promise-title">Setup in 3 minutes</div><div class="promise-desc">We personally help you set up the app. Add all your tenants, configure everything — you don't do it alone.</div></div></div>
+    <div class="promise-card"><div class="promise-icon">📞</div><div><div class="promise-title">WhatsApp support anytime</div><div class="promise-desc">Got a problem? Message Sadique on WhatsApp. Real person. Real help. Not a bot.</div></div></div>
+    <div class="promise-card"><div class="promise-icon">🔒</div><div><div class="promise-title">Your data is 100% private</div><div class="promise-desc">Your tenant data is stored securely. Only you can see it. We never share or sell your data.</div></div></div>
+    <div class="promise-card"><div class="promise-icon">💸</div><div><div class="promise-title">Save ₹5000+ every year</div><div class="promise-desc">No more paying lawyers for agreements, no more missed rent due to forgotten follow-ups. Easy Rent pays for itself.</div></div></div>
+    <div class="promise-card"><div class="promise-icon">🆓</div><div><div class="promise-title">All future features free</div><div class="promise-desc">Early customers get every new feature we build — room listings, agreements, profit reports — all included free.</div></div></div>
+  </div>
+</div>
+
+<!-- COMING SOON -->
+<div class="section coming-bg">
+  <div class="eyebrow">Coming soon</div>
+  <div class="sec-title">More features on the way.</div>
+  <div class="sec-sub">Early customers get all future features included at no extra charge.</div>
+  <div class="coming-list">
+    <div class="coming-card"><div class="cc-left"><div class="cc-icon">🏠</div><div><div class="cc-title">Room listings for tenants</div><div class="cc-desc">List vacant rooms with photos. Tenants find and contact you directly.</div></div></div><div class="cc-badge">Coming Soon</div></div>
+    <div class="coming-card"><div class="cc-left"><div class="cc-icon">📸</div><div><div class="cc-title">Room photo upload</div><div class="cc-desc">Click photos of your rooms, upload with rent details to attract tenants.</div></div></div><div class="cc-badge">Coming Soon</div></div>
+    <div class="coming-card"><div class="cc-left"><div class="cc-icon">📄</div><div><div class="cc-title">Auto rent agreement</div><div class="cc-desc">Generate legal rent agreements in seconds — no lawyer needed.</div></div></div><div class="cc-badge">Coming Soon</div></div>
+    <div class="coming-card"><div class="cc-left"><div class="cc-icon">💳</div><div><div class="cc-title">Auto payment via QR</div><div class="cc-desc">Scan QR, pay, get instant app access — fully automatic.</div></div></div><div class="cc-badge">Coming Soon</div></div>
+    <div class="coming-card"><div class="cc-left"><div class="cc-icon">📊</div><div><div class="cc-title">Monthly profit report</div><div class="cc-desc">See exactly how much your property earns every month.</div></div></div><div class="cc-badge">Coming Soon</div></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section how-bg">
+  <div class="eyebrow">How it works</div>
+  <div class="sec-title">Up and running in 3 minutes.</div>
+  <div class="sec-sub">Simple enough for anyone. Powerful enough for serious landlords.</div>
+  <div class="step-list">
+    <div class="step-card"><div class="step-num">1</div><div><div class="step-title">Pay ₹49 on WhatsApp</div><div class="step-desc">Message Sadique on WhatsApp. Pay ₹49 and get approved within minutes. Personal setup included.</div></div></div>
+    <div class="step-card"><div class="step-num">2</div><div><div class="step-title">Add your tenants</div><div class="step-desc">Open the app, sign up and add all tenants in 2 minutes. We help you set it up.</div></div></div>
+    <div class="step-card"><div class="step-num">3</div><div><div class="step-title">Track, remind, collect</div><div class="step-desc">Mark payments, send WhatsApp reminders, generate receipts — all in one tap. Every month.</div></div></div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="section pricing-bg" id="pricing">
+  <div class="eyebrow">Pricing</div>
+  <div class="sec-title">Simple. Honest. Affordable.</div>
+  <div class="sec-sub">One price. Everything included. No surprises ever.</div>
+  <div class="price-card">
+    <div class="slots-badge">⚡ Only first 10 customers get ₹49 — grab it before it's gone!</div>
+    <div class="price-label">Early bird offer</div>
+    <div class="price-big"><sup>₹</sup>49</div>
+    <div class="price-period">for 6 months · After 10 customers: ₹79 for 6 months</div>
+    <hr class="price-divider"/>
+    <div class="prow"><span class="prow-check">✓</span><span class="prow-text">Unlimited tenants</span></div>
+    <div class="prow"><span class="prow-check">✓</span><span class="prow-text">WhatsApp reminders</span></div>
+    <div class="prow"><span class="prow-check">✓</span><span class="prow-text">PDF receipts</span></div>
+    <div class="prow"><span class="prow-check">✓</span><span class="prow-text">Full payment history</span></div>
+    <div class="prow"><span class="prow-check">✓</span><span class="prow-text">All future features free</span></div>
+    <div class="prow"><span class="prow-check">✓</span><span class="prow-text">Personal setup by Sadique</span></div>
+    <div class="prow"><span class="prow-check">✓</span><span class="prow-text">WhatsApp support anytime</span></div>
+    <a href="https://wa.me/918638847159?text=Hi%20Sadique!%20I%20want%20Easy%20Rent%20for%20%E2%82%B949." class="price-btn">Get access on WhatsApp →</a>
+    <div class="price-note">Or <button onclick="showApp()" style="background:none;border:none;color:#D50000;cursor:pointer;font-size:12px;text-decoration:underline;">sign up directly in the app</button></div>
+    <div class="guarantee">
+      <div class="g-icon">💚</div>
+      <div>
+        <div class="g-title">4 Month Money Back Guarantee</div>
+        <div class="g-text">Not satisfied within 4 months? Full refund. No questions asked. We stand behind our product 100%.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="section review-bg">
+  <div class="eyebrow">Reviews</div>
+  <div class="sec-title">Landlords love Easy Rent.</div>
+  <div class="sec-sub">Real feedback from landlords in Silchar who use Easy Rent daily.</div>
+  <div class="review-list">
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"Pehle har mahine tenant ke peeche bhaagna padta tha. Ab ek tap mein WhatsApp message chala jaata hai aur paise aa jaate hain. Kamaal ki app hai!"</div>
+      <div class="review-bottom">
+        <div class="review-avatar" style="background:#D50000;">R</div>
+        <div><div class="review-name">Ramesh Sharma</div><div class="review-loc">Landlord · Silchar, Assam</div><span class="verified">✓ Verified user</span></div>
+      </div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"Receipt feature is the best thing! Tenant ko PDF receipt bhejta hoon — professional lagta hai aur koi argument nahi hota payment ke baare mein."</div>
+      <div class="review-bottom">
+        <div class="review-avatar" style="background:#1565c0;">A</div>
+        <div><div class="review-name">Abdul Karim</div><div class="review-loc">Landlord · Silchar, Assam</div><span class="verified">✓ Verified user</span></div>
+      </div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"5 rooms hain mere paas. Pehle sab notebook mein tha — bahut jhanjhat. Ab sab phone mein. Sadique ne personally setup kiya — bohot helpful hai."</div>
+      <div class="review-bottom">
+        <div class="review-avatar" style="background:#2e7d32;">P</div>
+        <div><div class="review-name">Prakash Das</div><div class="review-loc">Landlord · Silchar, Assam</div><span class="verified">✓ Verified user</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-bg">
+  <h2>Ready to make rent<br/>collection easy?</h2>
+  <p>Join landlords in Silchar who have switched to Easy Rent. Only a few early bird spots left at ₹49.</p>
+  <a href="https://wa.me/918638847159?text=Hi%20Sadique!%20I%20want%20Easy%20Rent%20for%20%E2%82%B949." class="cta-wa">📲 WhatsApp Sadique — Get ₹49 access</a>
+  <button onclick="showApp()" class="cta-app">Or sign up directly in the app →</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🏠 Easy<span>Rent</span></div>
+  <div class="footer-text">
+    Built with ❤️ in Silchar, Assam<br/>
+    WhatsApp: <a href="https://wa.me/918638847159">8638847159</a> · 
+    <a href="mailto:sadiksmazumder2@gmail.com">sadiksmazumder2@gmail.com</a><br/><br/>
+    <span style="color:#333;">© 2026 Easy Rent by Sadique. All rights reserved.</span>
+  </div>
+</footer>
+
+</div><!-- end landing -->
+
+<!-- ===== APP SECTION ===== -->
+<div id="app-section">
+
+<!-- AUTH PAGE -->
+<div id="page-auth">
+  <div style="padding-top:60px;">
+    <div class="card">
+      <div style="text-align:center;margin-bottom:20px;">
+        <div style="font-size:32px;">🏠</div>
+        <div style="font-size:22px;font-weight:700;color:#D50000;letter-spacing:2px;">EASY RENT</div>
+        <div style="font-size:13px;color:#888;margin-top:4px;">Manage all your tenants in one place</div>
+      </div>
+      <div class="err" id="auth-err"></div>
+      <div class="suc" id="auth-suc"></div>
+      <div id="login-form">
+        <input class="inp" type="email" id="login-email" placeholder="Email address"/>
+        <input class="inp" type="password" id="login-pwd" placeholder="Password"/>
+        <button class="btn-red" onclick="doLogin()">Sign In</button>
+        <button class="btn-outline-app" onclick="showSignup()">Create New Account</button>
+        <button onclick="showLanding()" style="width:100%;background:none;border:none;color:#aaa;font-size:12px;cursor:pointer;margin-top:4px;">← Back to home</button>
+      </div>
+      <div id="signup-form" style="display:none;">
+        <input class="inp" type="text" id="signup-name" placeholder="Your full name"/>
+        <input class="inp" type="email" id="signup-email" placeholder="Email address"/>
+        <input class="inp" type="password" id="signup-pwd" placeholder="Password (min 6 characters)"/>
+        <button class="btn-red" onclick="doSignup()">Create Account</button>
+        <button class="btn-outline-app" onclick="showLogin()">Already have account? Sign In</button>
+        <button onclick="showLanding()" style="width:100%;background:none;border:none;color:#aaa;font-size:12px;cursor:pointer;margin-top:4px;">← Back to home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PENDING PAGE -->
+<div id="page-pending" style="display:none;">
+  <div style="padding-top:60px;">
+    <div class="card" style="text-align:center;padding:40px 20px;">
+      <div style="font-size:48px;margin-bottom:16px;">⏳</div>
+      <div style="font-size:18px;font-weight:600;margin-bottom:8px;">Pending Approval</div>
+      <div style="font-size:13px;color:#888;line-height:1.6;margin-bottom:20px;">Your account is waiting for admin approval. Please check back soon or WhatsApp Sadique at 8638847159.</div>
+      <button class="btn-outline-app" onclick="doSignout()" style="width:auto;padding:8px 24px;">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="page-app" style="display:none;">
+  <div id="view-tenants">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div>
+        <div style="font-size:16px;font-weight:700;color:#D50000;">🏠 EASY RENT</div>
+        <div style="font-size:12px;color:#888;" id="cur-month-lbl"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select class="inp" id="month-sel" style="margin-bottom:0;width:auto;font-size:12px;padding:6px 10px;" onchange="onMonthChange()"></select>
+        <button class="signout-btn" onclick="doSignout()">Sign out</button>
+      </div>
+    </div>
+
+    <div id="due-alert" style="display:none;background:#fff8e1;border:1px solid #ffe082;border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;color:#7a5f00;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span id="due-alert-text"></span>
+        <button class="btn-green" onclick="sendAllWA()">Send All Reminders</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+      <div class="metric"><div style="font-size:11px;color:#888;margin-bottom:4px;">Expected</div><div style="font-size:18px;font-weight:600;" id="m-exp">₹0</div></div>
+      <div class="metric"><div style="font-size:11px;color:#888;margin-bottom:4px;">Collected</div><div style="font-size:18px;font-weight:600;color:#2e7d32;" id="m-col">₹0</div></div>
+      <div class="metric"><div style="font-size:11px;color:#888;margin-bottom:4px;">Pending</div><div style="font-size:18px;font-weight:600;color:#D50000;" id="m-pen">₹0</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('tenants',this)">Tenants</button>
+      <button class="tab" onclick="showTab('add',this)">Add</button>
+      <button class="tab" onclick="showTab('settings',this)">Settings</button>
+      <button class="tab" id="admin-tab" style="display:none;" onclick="showTab('admin',this)">Admin</button>
+    </div>
+
+    <div id="tab-tenants">
+      <div id="tenant-list"><div style="text-align:center;padding:32px;color:#aaa;">Loading...</div></div>
+    </div>
+
+    <div id="tab-add" style="display:none;">
+      <div class="card">
+        <div style="font-size:14px;font-weight:600;margin-bottom:12px;">Add New Tenant</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <input class="inp" id="t-name" placeholder="Tenant name" style="margin-bottom:0;"/>
+          <input class="inp" id="t-room" placeholder="Room no." style="margin-bottom:0;"/>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+          <input class="inp" type="number" id="t-rent" placeholder="Monthly rent (₹)" style="margin-bottom:0;"/>
+          <input class="inp" type="number" id="t-deposit" placeholder="Deposit (₹)" style="margin-bottom:0;"/>
+        </div>
+        <input class="inp" id="t-phone" placeholder="Phone number (for WhatsApp)"/>
+        <label style="font-size:12px;color:#888;display:block;margin-bottom:4px;">Tenant joined from month:</label>
+        <input class="inp" type="month" id="t-from"/>
+        <div class="err" id="add-err"></div>
+        <button class="btn-red" onclick="addTenant()">Add Tenant</button>
+      </div>
+    </div>
+
+    <div id="tab-settings" style="display:none;">
+      <div class="card">
+        <div style="font-size:14px;font-weight:600;margin-bottom:12px;">Settings</div>
+        <label style="font-size:13px;color:#666;display:block;margin-bottom:6px;">Rent due date (day of month):</label>
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <input class="inp" type="number" id="due-day" min="1" max="28" placeholder="e.g. 5" style="width:120px;margin-bottom:0;"/>
+          <button class="btn-sm" onclick="saveDueDay()">Save</button>
+        </div>
+        <p style="font-size:12px;color:#aaa;">A reminder banner appears on or after this date each month for unpaid tenants.</p>
+      </div>
+    </div>
+
+    <div id="tab-admin" style="display:none;">
+      <div class="card">
+        <div style="font-size:14px;font-weight:600;margin-bottom:12px;">🔐 Pending Requests</div>
+        <div id="admin-pending"><div style="text-align:center;padding:16px;color:#aaa;font-size:13px;">Loading...</div></div>
+      </div>
+      <div class="card">
+        <div style="font-size:14px;font-weight:600;margin-bottom:12px;">✅ Approved Users</div>
+        <div id="admin-approved"><div style="text-align:center;padding:16px;color:#aaa;font-size:13px;">Loading...</div></div>
+      </div>
+    </div>
+
+    <div class="app-footer">Easy Rent · Built by Sadique · <a href="https://wa.me/918638847159" style="color:#D50000;text-decoration:none;">WhatsApp Support</a></div>
+  </div>
+
+  <!-- HISTORY VIEW -->
+  <div id="view-history" style="display:none;">
+    <button class="btn-sm" onclick="closeHistory()" style="margin-bottom:14px;">← Back</button>
+    <div class="card" style="margin-bottom:12px;">
+      <div style="font-size:15px;font-weight:600;" id="h-name"></div>
+      <div style="font-size:12px;color:#888;margin-top:2px;" id="h-room"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <div class="metric"><div style="font-size:11px;color:#888;margin-bottom:4px;">Monthly Rent</div><div style="font-size:18px;font-weight:600;" id="h-rent">₹0</div></div>
+      <div class="metric"><div style="font-size:11px;color:#888;margin-bottom:4px;">Total Pending</div><div style="font-size:18px;font-weight:600;color:#D50000;" id="h-due">₹0</div></div>
+    </div>
+    <div class="card">
+      <div style="font-size:14px;font-weight:600;margin-bottom:12px;">Payment History</div>
+      <div id="h-history"></div>
+    </div>
+    <div class="app-footer">Easy Rent · Built by Sadique</div>
+  </div>
+</div>
+
+</div><!-- end app-section -->
+
+<!-- RECEIPT MODAL -->
+<div class="modal-overlay" id="receipt-modal">
+  <div class="modal-box">
+    <div style="background:#fff;border-radius:16px;overflow:hidden;">
+      <div style="background:#D50000;padding:20px;text-align:center;">
+        <div style="font-size:24px;margin-bottom:4px;">🏠</div>
+        <div style="font-size:16px;font-weight:700;color:#fff;letter-spacing:2px;">EASY RENT</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.8);margin-top:2px;">RENT PAYMENT RECEIPT</div>
+      </div>
+      <div style="padding:20px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed #eee;">
+          <div style="font-size:12px;color:#888;">Receipt No.</div>
+          <div style="font-size:12px;font-weight:600;" id="r-number"></div>
+        </div>
+        <div style="margin-bottom:8px;display:flex;justify-content:space-between;"><span style="font-size:13px;color:#888;">Tenant</span><span style="font-size:13px;font-weight:600;" id="r-name"></span></div>
+        <div style="margin-bottom:8px;display:flex;justify-content:space-between;"><span style="font-size:13px;color:#888;">Room</span><span style="font-size:13px;font-weight:600;" id="r-room"></span></div>
+        <div style="margin-bottom:8px;display:flex;justify-content:space-between;"><span style="font-size:13px;color:#888;">Month</span><span style="font-size:13px;font-weight:600;" id="r-month"></span></div>
+        <div style="margin-bottom:8px;display:flex;justify-content:space-between;"><span style="font-size:13px;color:#888;">Date</span><span style="font-size:13px;font-weight:600;" id="r-date"></span></div>
+        <div style="display:flex;justify-content:space-between;margin-top:12px;padding:12px;background:#f5f5f5;border-radius:8px;">
+          <span style="font-size:14px;font-weight:700;">Amount Paid</span>
+          <span style="font-size:18px;font-weight:700;color:#D50000;" id="r-amount"></span>
+        </div>
+        <div style="text-align:center;margin-top:10px;padding:8px;background:#e8f5e9;border-radius:8px;">
+          <span style="font-size:13px;color:#2e7d32;font-weight:600;">✓ Payment Successfully Received</span>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-red" onclick="downloadPDF()" style="flex:1;margin-bottom:0;">⬇ Download PDF</button>
+          <button class="btn-green" onclick="sendReceiptWA()" style="flex:1;padding:12px;">📤 WhatsApp</button>
+        </div>
+        <button class="btn-outline-app" onclick="closeReceipt()" style="margin-top:8px;">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const SURL='https://whuabihnbkcdhfltiemi.supabase.co';
+const SKEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndodWFiaWhuYmtjZGhmbHRpZW1pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQxMDM1MzcsImV4cCI6MjA5OTY3OTUzN30.B6uDZvro_esH50FpD2tK6TjUJGkogLepM4_oEMF-DmY';
+const ADMIN_EMAIL='sadiksmazumder2@gmail.com';
+
+let currentUser=null,isAdmin=false,tenants=[],payments={},dueDay=5;
+let historyTenantId=null,historyPayments={};
+let receiptTenant=null,receiptMonth=null;
+
+function fmt(n){return '₹'+Math.round(n||0).toLocaleString('en-IN');}
+function tok(){return localStorage.getItem('rt-token');}
+
+function getMonths(){
+  const now=new Date(),months=[];
+  for(let i=0;i<=11;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    months.push(d.toISOString().slice(0,7));
+  }
+  return months;
+}
+
+function monthLabel(k){
+  const [y,m]=k.split('-');
+  return new Date(y,m-1).toLocaleString('en-IN',{month:'long',year:'numeric'});
+}
+
+function shortMonth(k){
+  const [y,m]=k.split('-');
+  return new Date(y,m-1).toLocaleString('en-IN',{month:'short',year:'2-digit'});
+}
+
+function selMonth(){return document.getElementById('month-sel').value;}
+function getTenantMonths(t){const all=getMonths();if(!t.from_month)return all;const f=all.filter(m=>m>=t.from_month);return f.length>0?f:all;}
+function getPay(tid,month){return payments[tid+'__'+month]||{status:'unpaid',amount:0};}
+
+function showLanding(){
+  document.getElementById('landing').style.display='block';
+  document.getElementById('app-section').style.display='none';
+  window.scrollTo(0,0);
+}
+
+function showApp(){
+  document.getElementById('landing').style.display='none';
+  document.getElementById('app-section').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function showPage(id){
+  ['page-auth','page-pending','page-app'].forEach(p=>{
+    document.getElementById(p).style.display=p===id?'block':'none';
+  });
+}
+
+function showErr(id,msg){const el=document.getElementById(id);el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',4000);}
+function showSuc(id,msg){const el=document.getElementById(id);el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',4000);}
+
+function showLogin(){
+  document.getElementById('login-form').style.display='block';
+  document.getElementById('signup-form').style.display='none';
+  document.getElementById('auth-err').style.display='none';
+  document.getElementById('auth-suc').style.display='none';
+}
+
+function showSignup(){
+  document.getElementById('login-form').style.display='none';
+  document.getElementById('signup-form').style.display='block';
+}
+
+async function apiCall(path,method,body,useAnon){
+  const headers={'Content-Type':'application/json','apikey':SKEY,'Prefer':'return=representation'};
+  headers['Authorization']='Bearer '+(useAnon?SKEY:tok());
+  const opts={method:method||'GET',headers};
+  if(body)opts.body=JSON.stringify(body);
+  const res=await fetch(SURL+path,opts);
+  try{return await res.json();}catch(e){return null;}
+}
+
+async function doLogin(){
+  const email=document.getElementById('login-email').value.trim();
+  const pwd=document.getElementById('login-pwd').value;
+  if(!email||!pwd){showErr('auth-err','Please enter email and password.');return;}
+  const data=await apiCall('/auth/v1/token?grant_type=password','POST',{email,password:pwd},true);
+  if(!data||data.error||!data.access_token){showErr('auth-err',data?(data.error_description||data.error||'Login failed'):'Login failed');return;}
+  localStorage.setItem('rt-token',data.access_token);
+  localStorage.setItem('rt-refresh',data.refresh_token);
+  currentUser={id:data.user.id,email:data.user.email};
+  await checkAndLoad();
+}
+
+async function doSignup(){
+  const name=document.getElementById('signup-name').value.trim();
+  const email=document.getElementById('signup-email').value.trim();
+  const pwd=document.getElementById('signup-pwd').value;
+  if(!name||!email||!pwd){showErr('auth-err','Please fill all fields.');return;}
+  if(pwd.length<6){showErr('auth-err','Password must be at least 6 characters.');return;}
+  const data=await apiCall('/auth/v1/signup','POST',{email,password:pwd,data:{full_name:name}},true);
+  if(!data||data.error){showErr('auth-err',data?(data.msg||data.error||'Signup failed'):'Signup failed');return;}
+  if(data.user&&data.user.id){
+    await fetch(SURL+'/rest/v1/user_requests',{method:'POST',headers:{'apikey':SKEY,'Authorization':'Bearer '+SKEY,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify({user_id:data.user.id,email,full_name:name,approved:false})});
+  }
+  showSuc('auth-suc','Account created! Please sign in and wait for admin approval.');
+  showLogin();
+}
+
+async function doSignout(){
+  localStorage.removeItem('rt-token');
+  localStorage.removeItem('rt-refresh');
+  currentUser=null;isAdmin=false;tenants=[];payments={};
+  showApp();
+  showPage('page-auth');
+  showLogin();
+}
+
+async function checkAndLoad(){
+  showApp();
+  if(currentUser.email===ADMIN_EMAIL){
+    isAdmin=true;
+    document.getElementById('admin-tab').style.display='';
+    await loadAll();showPage('page-app');return;
+  }
+  const data=await apiCall('/rest/v1/user_requests?user_id=eq.'+currentUser.id,'GET',null,false);
+  if(!data||!data.length||!data[0].approved){showPage('page-pending');return;}
+  await loadAll();showPage('page-app');
+}
+
+async function loadAll(){
+  const months=getMonths();
+  const [tData,pData,sData]=await Promise.all([
+    apiCall('/rest/v1/tenants?user_id=eq.'+currentUser.id+'&order=created_at'),
+    apiCall('/rest/v1/payments?user_id=eq.'+currentUser.id+'&month=in.('+months.join(',')+')'),
+    apiCall('/rest/v1/settings?user_id=eq.'+currentUser.id)
+  ]);
+  tenants=Array.isArray(tData)?tData:[];
+  payments={};
+  if(Array.isArray(pData))pData.forEach(p=>{payments[p.tenant_id+'__'+p.month]=p;});
+  if(sData&&sData.length)dueDay=sData[0].due_day||5;
+  document.getElementById('due-day').value=dueDay;
+  renderMonthSel();renderSummary();renderTenants();
+}
+
+function renderMonthSel(){
+  const sel=document.getElementById('month-sel');
+  const cur=sel.value,months=getMonths();
+  sel.innerHTML=months.map(m=>`<option value="${m}">${shortMonth(m)}</option>`).join('');
+  sel.value=cur&&months.includes(cur)?cur:months[0];
+}
+
+function onMonthChange(){renderSummary();renderTenants();}
+
+function calcSummary(month){
+  const exp=tenants.reduce((s,t)=>getTenantMonths(t).includes(month)?s+Number(t.rent):s,0);
+  const col=tenants.reduce((s,t)=>{if(!getTenantMonths(t).includes(month))return s;const p=getPay(t.id,month);return s+(p.status==='paid'?Number(t.rent):p.status==='partial'?Number(p.amount):0);},0);
+  return{exp,col,pen:exp-col};
+}
+
+function renderSummary(){
+  const month=selMonth();
+  const{exp,col,pen}=calcSummary(month);
+  document.getElementById('m-exp').textContent=fmt(exp);
+  document.getElementById('m-col').textContent=fmt(col);
+  document.getElementById('m-pen').textContent=fmt(pen);
+  document.getElementById('cur-month-lbl').textContent=monthLabel(month);
+  const now=new Date(),today=now.getDate(),curM=now.toISOString().slice(0,7);
+  const unpaid=tenants.filter(t=>{const p=getPay(t.id,curM);return getTenantMonths(t).includes(curM)&&p.status!=='paid';});
+  const banner=document.getElementById('due-alert');
+  if(today>=dueDay&&unpaid.length>0&&month===curM){
+    document.getElementById('due-alert-text').textContent='Rent due date ('+dueDay+'th) passed — '+unpaid.length+' tenant(s) have not paid.';
+    banner.style.display='block';
+  }else{banner.style.display='none';}
+}
+
+function renderTenants(){
+  const month=selMonth();
+  const el=document.getElementById('tenant-list');
+  if(!tenants.length){el.innerHTML='<div style="text-align:center;padding:32px;color:#aaa;font-size:13px;">No tenants yet. Tap Add to add your first tenant.</div>';return;}
+  el.innerHTML=tenants.map(t=>{
+    const p=getPay(t.id,month);
+    const inMonth=getTenantMonths(t).includes(month);
+    const bal=p.status==='partial'?Number(t.rent)-Number(p.amount):Number(t.rent);
+    let statusTag='';
+    if(inMonth){if(p.status==='paid')statusTag='<span class="tag tag-paid">Paid ✓</span>';else if(p.status==='partial')statusTag='<span class="tag tag-partial">Partial ~</span>';else statusTag='<span class="tag tag-unpaid">Unpaid ✗</span>';}
+    else statusTag='<span class="tag" style="background:#f0f0f0;color:#888;">N/A</span>';
+    let btns='';
+    if(inMonth){btns+=`<button class="btn-sm ${p.status==='paid'?'btn-paid-style':''}" onclick="markPaid('${t.id}','paid','${month}')">✓ Paid</button>`;btns+=`<button class="btn-sm ${p.status==='partial'?'btn-partial-style':''}" onclick="markPartialPrompt('${t.id}','${month}')">~ Partial</button>`;btns+=`<button class="btn-sm ${p.status==='unpaid'?'btn-unpaid-style':''}" onclick="markPaid('${t.id}','unpaid','${month}')">✗ Unpaid</button>`;}
+    btns+=`<button class="btn-sm" onclick="openHistory('${t.id}')">History</button>`;
+    if(inMonth&&p.status==='paid')btns+=`<button class="btn-sm btn-receipt-style" onclick="openReceipt('${t.id}','${month}')">🧾 Receipt</button>`;
+    if(inMonth&&p.status!=='paid'&&t.phone)btns+=`<button class="btn-green" onclick="sendWA('${t.id}','${month}')">WhatsApp</button>`;
+    return `<div class="card" style="margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+        <div><div style="font-size:14px;font-weight:600;">${t.name}</div><div style="font-size:12px;color:#888;">Room ${t.room} · ${fmt(t.rent)}/mo${t.deposit?' · Deposit '+fmt(t.deposit):''}</div>${p.status==='partial'&&inMonth?`<div style="font-size:12px;color:#e65100;margin-top:2px;">Paid ${fmt(p.amount)} · Balance ${fmt(bal)}</div>`:''}</div>
+        <div style="display:flex;align-items:center;gap:6px;">${statusTag}<button onclick="deleteTenant('${t.id}')" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:20px;line-height:1;">×</button></div>
+      </div>
+      <div class="btn-row-app">${btns}</div>
+    </div>`;
+  }).join('');
+}
+
+async function markPaid(tid,status,month){
+  const t=tenants.find(x=>x.id===tid);
+  const amount=status==='paid'?Number(t.rent):0;
+  const existing=payments[tid+'__'+month];
+  if(existing&&existing.id){const res=await apiCall('/rest/v1/payments?id=eq.'+existing.id,'PATCH',{status,amount});payments[tid+'__'+month]=Array.isArray(res)&&res[0]?res[0]:{...existing,status,amount};}
+  else{const res=await apiCall('/rest/v1/payments','POST',{tenant_id:tid,user_id:currentUser.id,month,status,amount});if(Array.isArray(res)&&res[0])payments[tid+'__'+month]=res[0];else payments[tid+'__'+month]={tenant_id:tid,user_id:currentUser.id,month,status,amount};}
+  renderSummary();renderTenants();
+}
+
+async function markPartialPrompt(tid,month){
+  const t=tenants.find(x=>x.id===tid);
+  const amt=prompt('Kitna payment hua?\n(Full rent: '+fmt(t.rent)+')');
+  if(!amt)return;
+  const amount=parseFloat(amt);
+  if(isNaN(amount)||amount<=0){alert('Invalid amount.');return;}
+  const status=amount>=Number(t.rent)?'paid':'partial';
+  const existing=payments[tid+'__'+month];
+  if(existing&&existing.id){const res=await apiCall('/rest/v1/payments?id=eq.'+existing.id,'PATCH',{status,amount});payments[tid+'__'+month]=Array.isArray(res)&&res[0]?res[0]:{...existing,status,amount};}
+  else{const res=await apiCall('/rest/v1/payments','POST',{tenant_id:tid,user_id:currentUser.id,month,status,amount});if(Array.isArray(res)&&res[0])payments[tid+'__'+month]=res[0];else payments[tid+'__'+month]={status,amount};}
+  renderSummary();renderTenants();
+}
+
+async function addTenant(){
+  const name=document.getElementById('t-name').value.trim();
+  const room=document.getElementById('t-room').value.trim();
+  const rent=parseFloat(document.getElementById('t-rent').value);
+  const deposit=parseFloat(document.getElementById('t-deposit').value)||0;
+  const phone=document.getElementById('t-phone').value.trim();
+  const from_month=document.getElementById('t-from').value||new Date().toISOString().slice(0,7);
+  if(!name||!room||!rent){showErr('add-err','Name, room number, and rent are required.');return;}
+  const res=await apiCall('/rest/v1/tenants','POST',{name,room,rent,deposit,phone,from_month,user_id:currentUser.id});
+  if(!Array.isArray(res)||!res[0]){showErr('add-err','Failed to add tenant. Please try again.');return;}
+  tenants.push(res[0]);
+  ['t-name','t-room','t-rent','t-deposit','t-phone'].forEach(id=>document.getElementById(id).value='');
+  showTab('tenants',document.querySelector('.tab'));
+  renderSummary();renderTenants();
+}
+
+async function deleteTenant(id){
+  if(!confirm('Delete this tenant and all their records?'))return;
+  await apiCall('/rest/v1/payments?tenant_id=eq.'+id,'DELETE');
+  await apiCall('/rest/v1/tenants?id=eq.'+id,'DELETE');
+  tenants=tenants.filter(t=>t.id!==id);
+  Object.keys(payments).forEach(k=>{if(k.startsWith(id+'__'))delete payments[k];});
+  renderSummary();renderTenants();
+}
+
+async function saveDueDay(){
+  const val=parseInt(document.getElementById('due-day').value);
+  if(!val||val<1||val>28){alert('Please enter a day between 1 and 28.');return;}
+  dueDay=val;
+  const existing=await apiCall('/rest/v1/settings?user_id=eq.'+currentUser.id);
+  if(Array.isArray(existing)&&existing.length)await apiCall('/rest/v1/settings?id=eq.'+existing[0].id,'PATCH',{due_day:val});
+  else await apiCall('/rest/v1/settings','POST',{user_id:currentUser.id,due_day:val});
+  alert('Saved! Reminders will show from the '+val+'th of every month.');
+  renderSummary();
+}
+
+function buildReminderMsg(t,month,bal){
+  return '\uD83C\uDFE0 *EASY RENT*\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n*KIRAYA REMINDER*\n\nPriy '+t.name+' ji,\n\n'+monthLabel(month)+' ka kiraya abhi baaki hai.\n\nRoom: '+t.room+'\nBaaki Rakam: '+fmt(bal)+'\nLast Date: '+dueDay+' tarikh\n\nKripya jaldi payment karein.\n\nDhanyawad.\n\u2014 Easy Rent App';
+}
+
+function sendWA(tid,month){
+  const t=tenants.find(x=>x.id===tid);
+  const p=getPay(tid,month);
+  const bal=p.status==='partial'?Number(t.rent)-Number(p.amount):Number(t.rent);
+  const msg=buildReminderMsg(t,month,bal);
+  const phone=t.phone.replace(/[^0-9]/g,'');
+  const num=phone.startsWith('91')?phone:'91'+phone;
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+function sendAllWA(){
+  const month=selMonth();
+  const unpaid=tenants.filter(t=>{const p=getPay(t.id,month);return getTenantMonths(t).includes(month)&&p.status!=='paid'&&t.phone;});
+  if(!unpaid.length){alert('No unpaid tenants with phone numbers.');return;}
+  unpaid.forEach((t,i)=>setTimeout(()=>{
+    const p=getPay(t.id,month);
+    const bal=p.status==='partial'?Number(t.rent)-Number(p.amount):Number(t.rent);
+    const msg=buildReminderMsg(t,month,bal);
+    const phone=t.phone.replace(/[^0-9]/g,'');
+    const num=phone.startsWith('91')?phone:'91'+phone;
+    window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+  },i*700));
+}
+
+async function openHistory(tid){
+  historyTenantId=tid;
+  const t=tenants.find(x=>x.id===tid);
+  const data=await apiCall('/rest/v1/payments?tenant_id=eq.'+tid+'&order=month.desc');
+  historyPayments={};
+  if(Array.isArray(data))data.forEach(p=>{historyPayments[p.month]=p;});
+  document.getElementById('h-name').textContent=t.name;
+  document.getElementById('h-room').textContent='Room '+t.room+(t.phone?' · '+t.phone:'');
+  document.getElementById('h-rent').textContent=fmt(t.rent)+'/month';
+  renderHistory();
+  document.getElementById('view-tenants').style.display='none';
+  document.getElementById('view-history').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function renderHistory(){
+  const t=tenants.find(x=>x.id===historyTenantId);
+  if(!t)return;
+  const months=getMonths();
+  let totalDue=0;
+  const rows=months.map(m=>{
+    const p=historyPayments[m]||{status:'unpaid',amount:0};
+    const bal=p.status==='partial'?Number(t.rent)-Number(p.amount):p.status==='unpaid'?Number(t.rent):0;
+    totalDue+=bal;
+    let tag='';
+    if(p.status==='paid')tag='<span class="tag tag-paid">Paid ✓</span>';
+    else if(p.status==='partial')tag='<span class="tag tag-partial">Partial ~</span>';
+    else tag='<span class="tag tag-unpaid">Unpaid ✗</span>';
+    let btns=`<button class="btn-sm ${p.status==='paid'?'btn-paid-style':''}" onclick="historyMark('${m}','paid')">✓ Paid</button>`;
+    btns+=`<button class="btn-sm ${p.status==='partial'?'btn-partial-style':''}" onclick="historyPartial('${m}')">~ Partial</button>`;
+    btns+=`<button class="btn-sm ${p.status==='unpaid'?'btn-unpaid-style':''}" onclick="historyMark('${m}','unpaid')">✗ Unpaid</button>`;
+    if(p.status!=='paid'&&t.phone)btns+=`<button class="btn-green" onclick="historyWA('${m}')">WhatsApp</button>`;
+    if(p.status==='paid')btns+=`<button class="btn-sm btn-receipt-style" onclick="openReceipt('${historyTenantId}','${m}')">🧾 Receipt</button>`;
+    return `<div class="month-row"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div><div style="font-size:13px;font-weight:600;">${monthLabel(m)}</div>${p.status==='partial'?`<div style="font-size:11px;color:#e65100;">Paid ${fmt(p.amount)} · Balance ${fmt(bal)}</div>`:''}</div>${tag}</div><div class="btn-row-app">${btns}</div></div>`;
+  }).join('');
+  document.getElementById('h-due').textContent=fmt(totalDue);
+  document.getElementById('h-history').innerHTML=rows||'<div style="text-align:center;padding:20px;color:#aaa;">No history yet.</div>';
+}
+
+async function historyMark(month,status){
+  const t=tenants.find(x=>x.id===historyTenantId);
+  const amount=status==='paid'?Number(t.rent):0;
+  const existing=historyPayments[month];
+  if(existing&&existing.id){const res=await apiCall('/rest/v1/payments?id=eq.'+existing.id,'PATCH',{status,amount});historyPayments[month]=Array.isArray(res)&&res[0]?res[0]:{...existing,status,amount};}
+  else{const res=await apiCall('/rest/v1/payments','POST',{tenant_id:historyTenantId,user_id:currentUser.id,month,status,amount});if(Array.isArray(res)&&res[0])historyPayments[month]=res[0];else historyPayments[month]={status,amount};}
+  payments[historyTenantId+'__'+month]=historyPayments[month];
+  renderHistory();renderSummary();
+}
+
+async function historyPartial(month){
+  const t=tenants.find(x=>x.id===historyTenantId);
+  const amt=prompt('Kitna payment hua '+monthLabel(month)+' mein?\n(Full rent: '+fmt(t.rent)+')');
+  if(!amt)return;
+  const amount=parseFloat(amt);
+  if(isNaN(amount)||amount<=0){alert('Invalid amount.');return;}
+  const status=amount>=Number(t.rent)?'paid':'partial';
+  const existing=historyPayments[month];
+  if(existing&&existing.id){const res=await apiCall('/rest/v1/payments?id=eq.'+existing.id,'PATCH',{status,amount});historyPayments[month]=Array.isArray(res)&&res[0]?res[0]:{...existing,status,amount};}
+  else{const res=await apiCall('/rest/v1/payments','POST',{tenant_id:historyTenantId,user_id:currentUser.id,month,status,amount});if(Array.isArray(res)&&res[0])historyPayments[month]=res[0];else historyPayments[month]={status,amount};}
+  payments[historyTenantId+'__'+month]=historyPayments[month];
+  renderHistory();renderSummary();
+}
+
+function historyWA(month){
+  const t=tenants.find(x=>x.id===historyTenantId);
+  if(!t||!t.phone){alert('No phone number for this tenant.');return;}
+  const p=historyPayments[month]||{status:'unpaid',amount:0};
+  const bal=p.status==='partial'?Number(t.rent)-Number(p.amount):Number(t.rent);
+  const msg=buildReminderMsg(t,month,bal);
+  const phone=t.phone.replace(/[^0-9]/g,'');
+  const num=phone.startsWith('91')?phone:'91'+phone;
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+function closeHistory(){
+  document.getElementById('view-tenants').style.display='block';
+  document.getElementById('view-history').style.display='none';
+  window.scrollTo(0,0);
+}
+
+function openReceipt(tid,month){
+  const t=tenants.find(x=>x.id===tid);
+  receiptTenant=t;receiptMonth=month;
+  const p=historyPayments[month]||getPay(tid,month);
+  const amount=p.status==='paid'?Number(t.rent):Number(p.amount);
+  const now=new Date();
+  const rn='ER'+now.getFullYear().toString().slice(2)+String(now.getMonth()+1).padStart(2,'0')+String(Math.floor(Math.random()*9000)+1000);
+  document.getElementById('r-number').textContent=rn;
+  document.getElementById('r-name').textContent=t.name;
+  document.getElementById('r-room').textContent='Room '+t.room;
+  document.getElementById('r-month').textContent=monthLabel(month);
+  document.getElementById('r-date').textContent=now.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  document.getElementById('r-amount').textContent=fmt(amount);
+  document.getElementById('receipt-modal').style.display='block';
+}
+
+function closeReceipt(){document.getElementById('receipt-modal').style.display='none';}
+
+function sendReceiptWA(){
+  if(!receiptTenant||!receiptTenant.phone){alert('No phone number for this tenant.');return;}
+  const amount=document.getElementById('r-amount').textContent;
+  const rn=document.getElementById('r-number').textContent;
+  const msg='\uD83C\uDFE0 *EASY RENT*\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n*PAYMENT RECEIPT*\n\nReceipt No: '+rn+'\nTenant: '+receiptTenant.name+'\nRoom: '+receiptTenant.room+'\nMonth: '+monthLabel(receiptMonth)+'\nDate: '+document.getElementById('r-date').textContent+'\nAmount Paid: '+amount+'\n\n\u2705 Payment successfully received.\nThank you for your payment.\n\n\u2014 Easy Rent App';
+  const phone=receiptTenant.phone.replace(/[^0-9]/g,'');
+  const num=phone.startsWith('91')?phone:'91'+phone;
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+}
+
+function downloadPDF(){
+  if(!receiptTenant)return;
+  const amount=document.getElementById('r-amount').textContent;
+  const rn=document.getElementById('r-number').textContent;
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a5'});
+  doc.setFillColor(213,0,0);doc.rect(0,0,148,40,'F');
+  doc.setTextColor(255,255,255);doc.setFontSize(18);doc.setFont('helvetica','bold');
+  doc.text('EASY RENT',74,16,{align:'center'});
+  doc.setFontSize(9);doc.setFont('helvetica','normal');
+  doc.text('RENT PAYMENT RECEIPT',74,24,{align:'center'});
+  doc.text('Built by Sadique · 8638847159',74,31,{align:'center'});
+  doc.setTextColor(30,30,30);
+  let y=52;
+  const rows=[['Receipt No.',rn],['Tenant Name',receiptTenant.name],['Room No.','Room '+receiptTenant.room],['Month',monthLabel(receiptMonth)],['Date',document.getElementById('r-date').textContent],['Payment Mode','Cash']];
+  rows.forEach(function(item){
+    var l=item[0],v=item[1];
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(136,136,136);doc.text(l,14,y);
+    doc.setTextColor(30,30,30);doc.setFont('helvetica','bold');doc.text(String(v),134,y,{align:'right'});
+    doc.setDrawColor(240,240,240);doc.line(10,y+4,138,y+4);y+=14;
+  });
+  doc.setFillColor(213,0,0);doc.roundedRect(10,y+4,128,18,3,3,'F');
+  doc.setTextColor(255,255,255);doc.setFontSize(10);doc.setFont('helvetica','normal');doc.text('Total Amount Paid',20,y+14);
+  doc.setFont('helvetica','bold');doc.setFontSize(14);doc.text(amount,134,y+14,{align:'right'});
+  doc.setFillColor(232,245,233);doc.roundedRect(10,y+28,128,12,2,2,'F');
+  doc.setTextColor(46,125,50);doc.setFont('helvetica','bold');doc.setFontSize(10);
+  doc.text('Payment Successfully Received',74,y+36,{align:'center'});
+  doc.setTextColor(180,180,180);doc.setFont('helvetica','normal');doc.setFontSize(7);
+  doc.text('Easy Rent App | renttrackingsystem.netlify.app',74,y+52,{align:'center'});
+  doc.save('EasyRent_'+receiptTenant.name.replace(/ /g,'_')+'_'+receiptMonth+'.pdf');
+}
+
+function showTab(name,btn){
+  ['tenants','add','settings','admin'].forEach(t=>{document.getElementById('tab-'+t).style.display=t===name?'block':'none';});
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(name==='admin')loadAdmin();
+}
+
+async function loadAdmin(){
+  const pending=await apiCall('/rest/v1/user_requests?approved=eq.false&order=created_at');
+  const approved=await apiCall('/rest/v1/user_requests?approved=eq.true&order=created_at');
+  const pEl=document.getElementById('admin-pending');
+  const aEl=document.getElementById('admin-approved');
+  pEl.innerHTML=!pending||!pending.length?'<div style="text-align:center;padding:16px;color:#aaa;font-size:13px;">No pending requests.</div>':pending.map(r=>`<div class="req-card"><div><div style="font-weight:600;font-size:13px;">${r.full_name||'Unknown'}</div><div style="font-size:12px;color:#888;">${r.email}</div></div><div style="display:flex;gap:6px;"><button class="btn-approve" onclick="approveUser('${r.id}')">Approve</button><button class="btn-reject" onclick="rejectUser('${r.id}')">Reject</button></div></div>`).join('');
+  aEl.innerHTML=!approved||!approved.length?'<div style="text-align:center;padding:16px;color:#aaa;font-size:13px;">No approved users.</div>':approved.map(r=>`<div class="req-card"><div><div style="font-weight:600;font-size:13px;">${r.full_name||'Unknown'}</div><div style="font-size:12px;color:#888;">${r.email}</div></div><button class="btn-reject" onclick="revokeUser('${r.id}')">Revoke</button></div>`).join('');
+}
+
+async function approveUser(id){await apiCall('/rest/v1/user_requests?id=eq.'+id,'PATCH',{approved:true});alert('User approved!');loadAdmin();}
+async function rejectUser(id){if(!confirm('Reject this request?'))return;await apiCall('/rest/v1/user_requests?id=eq.'+id,'DELETE');alert('Request rejected.');loadAdmin();}
+async function revokeUser(id){if(!confirm('Revoke access?'))return;await apiCall('/rest/v1/user_requests?id=eq.'+id,'PATCH',{approved:false});alert('Access revoked.');loadAdmin();}
+
+async function init(){
+  const token=localStorage.getItem('rt-token');
+  if(token){
+    const data=await apiCall('/auth/v1/user','GET',null,false);
+    if(data&&data.id){
+      currentUser={id:data.id,email:data.email};
+      document.getElementById('t-from').value=new Date().toISOString().slice(0,7);
+      await checkAndLoad();return;
+    }
+    localStorage.removeItem('rt-token');
+  }
+  document.getElementById('t-from').value=new Date().toISOString().slice(0,7);
+  showLanding();
+}
+
+init();
+</script>
+</body>
+</html>
